@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShieldNet Operations Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/dashboard.css" />
+</head>
+<body>
+    <main class="wrap">
+        <section class="header">
+            <div class="header-top">
+                <div>
+                    <h1>ShieldNet Operations Dashboard</h1>
+                    <div class="sub">Live firewall telemetry with threat-intel and rate-limiting signals.</div>
+                </div>
+                <div class="pill" id="updated">Last update: pending</div>
+            </div>
+            <div class="controls">
+                <div class="live"><span class="dot"></span><span id="liveState">Polling live</span></div>
+                <select id="intervalSelect" aria-label="Refresh interval">
+                    <option value="2000">2s refresh</option>
+                    <option value="5000" selected>5s refresh</option>
+                    <option value="10000">10s refresh</option>
+                </select>
+                <button id="togglePolling">Pause</button>
+                <button id="manualRefresh" class="ghost">Refresh now</button>
+            </div>
+            <div id="requestStatus" class="status-line">Waiting for first metrics fetch.</div>
+        </section>
+
+        <section class="auth">
+            <div class="auth-card">
+                <div class="auth-title">Admin Access</div>
+                <div class="auth-sub">Enter your admin key to load metrics.</div>
+                <div class="auth-row">
+                    <input id="adminKey" type="password" placeholder="Paste ADMIN_API_KEY" />
+                    <button id="saveKey">Save Key</button>
+                    <button id="clearKey" class="ghost">Clear</button>
+                </div>
+                <div id="authStatus" class="auth-status">No key saved.</div>
+                <div class="auth-actions">
+                    <button id="copyMetrics" class="ghost" disabled>Copy Metrics JSON</button>
+                </div>
+            </div>
+            <article class="panel feed-state">
+                <h2>Threat Feed Snapshot</h2>
+                <div id="feedCount" class="value">0</div>
+                <div id="feedMeta" class="meta">Feed not loaded yet.</div>
+            </article>
+        </section>
+
+        <section class="grid">
+            <article class="card">
+                <div class="k">Total Requests</div>
+                <div class="metric-row"><div id="total" class="v safe">0</div><div id="delta-total" class="delta">+0</div></div>
+            </article>
+            <article class="card">
+                <div class="k">Blocked Requests</div>
+                <div class="metric-row"><div id="blocked" class="v danger">0</div><div id="delta-blocked" class="delta">+0</div></div>
+            </article>
+            <article class="card">
+                <div class="k">Rate Limited</div>
+                <div class="metric-row"><div id="rate" class="v warn">0</div><div id="delta-rate" class="delta">+0</div></div>
+            </article>
+            <article class="card">
+                <div class="k">Threat Intel Blocks</div>
+                <div class="metric-row"><div id="intel" class="v intel">0</div><div id="delta-intel" class="delta">+0</div></div>
+            </article>
+        </section>
+
+        <section class="charts">
+            <article class="panel">
+                <h2>Traffic Counters</h2>
+                <canvas id="trafficChart"></canvas>
+            </article>
+            <article class="panel">
+                <h2>Decision Mix</h2>
+                <canvas id="mixChart"></canvas>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Activity Feed</h2>
+            <ul id="activity" class="activity"></ul>
+        </section>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

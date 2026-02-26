@@ -1,0 +1,19 @@
+services:
+  shieldnet:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    env_file:
+      - .env
+    environment:
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      THREAT_FEEDS_ENABLED: ${THREAT_FEEDS_ENABLED:-true}
+      THREAT_FEED_REFRESH_SECONDS: ${THREAT_FEED_REFRESH_SECONDS:-3600}
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"

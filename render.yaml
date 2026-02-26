@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: shieldnet
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: shieldnet-cache
+          property: connectionString
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+  - type: keyvalue
+    name: shieldnet-cache
+    ipAllowList: []
